@@ -1,0 +1,111 @@
+{
+  "t_ambient_c": 25.0,
+  "t_throttle_c": 80.0,
+  "total_enclosed_frames": 3144,
+  "dt_idle_c": 35.57,
+  "tau_cool_s": 39.0,
+  "tau_th_s": 43.31,
+  "dt_320_1t_c": 47.57,
+  "dt_320_2t_c": 56.59,
+  "dt_320_4t_c": 58.2,
+  "max_safe_ambient_1t_c": 32.43,
+  "max_safe_ambient_2t_c": 23.41,
+  "max_safe_ambient_4t_c": 21.8,
+  "idle_init": {
+    "csv": "pi_stage1_yolo26n_enclosed_idle_init.csv",
+    "n_samples": 61,
+    "mean_temp_c": 52.62,
+    "end_temp_c": 52.1
+  },
+  "modes": {
+    "1t": {
+      "csv": "pi_stage1_yolo26n_enclosed_320_1t.csv",
+      "n_frames": 911,
+      "crashes": 0,
+      "duration_s": 359.84,
+      "median_ms": 378.46,
+      "p95_ms": 425.48,
+      "fps": 2.64,
+      "l_base_s": 0.3785,
+      "start_temp_c": 54.8,
+      "peak_temp_c": 74.1,
+      "pct_ge_80c": 0.0,
+      "throttled_flag_pct": 0.0,
+      "peak_rss_mb": 95.14,
+      "t_inf_c": 72.57,
+      "dt_c": 47.57,
+      "tau_s": 87.11,
+      "rmse_c": 1.075
+    },
+    "2t": {
+      "csv": "pi_stage1_yolo26n_enclosed_320_2t.csv",
+      "n_frames": 1415,
+      "crashes": 0,
+      "duration_s": 419.85,
+      "median_ms": 282.11,
+      "p95_ms": 336.82,
+      "fps": 3.54,
+      "l_base_s": 0.2656,
+      "start_temp_c": 60.1,
+      "peak_temp_c": 82.7,
+      "pct_ge_80c": 64.31,
+      "throttled_flag_pct": 64.17,
+      "peak_rss_mb": 96.18,
+      "t_inf_c": 81.59,
+      "dt_c": 56.59,
+      "tau_s": 47.61,
+      "rmse_c": 0.616
+    },
+    "4t": {
+      "csv": "pi_stage1_yolo26n_enclosed_320_4t.csv",
+      "n_frames": 818,
+      "crashes": 0,
+      "duration_s": 420.34,
+      "median_ms": 405.58,
+      "p95_ms": 1128.64,
+      "fps": 2.47,
+      "l_base_s": 0.3065,
+      "start_temp_c": 63.4,
+      "peak_temp_c": 83.8,
+      "pct_ge_80c": 84.96,
+      "throttled_flag_pct": 85.09,
+      "peak_rss_mb": 104.01,
+      "t_inf_c": 83.2,
+      "dt_c": 58.2,
+      "tau_s": 24.42,
+      "rmse_c": 0.495
+    }
+  },
+  "cooldowns": {
+    "1t": {
+      "csv": "pi_stage1_yolo26n_enclosed_cooldown_1t.csv",
+      "n_samples": 181,
+      "start_temp_c": 73.1,
+      "end_temp_c": 56.4,
+      "t_inf_idle_c": 57.86,
+      "dt_idle_c": 32.86,
+      "tau_cool_s": 29.11,
+      "rmse_c": 0.91
+    },
+    "2t": {
+      "csv": "pi_stage1_yolo26n_enclosed_cooldown_2t.csv",
+      "n_samples": 210,
+      "start_temp_c": 81.1,
+      "end_temp_c": 58.0,
+      "t_inf_idle_c": 60.03,
+      "dt_idle_c": 35.03,
+      "tau_cool_s": 42.17,
+      "rmse_c": 1.349
+    },
+    "4t": {
+      "csv": "pi_stage1_yolo26n_enclosed_cooldown_4t.csv",
+      "n_samples": 240,
+      "start_temp_c": 82.7,
+      "end_temp_c": 59.6,
+      "t_inf_idle_c": 60.57,
+      "dt_idle_c": 35.57,
+      "tau_cool_s": 39.0,
+      "rmse_c": 1.037
+    }
+  }
+}

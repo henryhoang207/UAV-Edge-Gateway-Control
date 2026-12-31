@@ -1,0 +1,16 @@
+{
+  "tp_detect_320": 0.8544,
+  "tp_strong_320": 0.4598,
+  "tp_detect_640": 0.931,
+  "tp_strong_640": 0.6379,
+  "fp_rate_320": 0.2186,
+  "fp_rate_640": 0.2348,
+  "fp_strong_320": 0.0567,
+  "fp_strong_640": 0.0972,
+  "true_defect_prevalence": 0.6788,
+  "view_correlation": 0.613,
+  "min_confirm_hits": 2,
+  "confirm_rule": "any_2",
+  "calibrated": true,
+  "source_note": "calibrated on 769 aerial test images (522 pos, 247 all-class neg) at early_exit_conf=0.55 with per-class thresholds {'D00': 0.232, 'D10': 0.233, 'D20': 0.287, 'D40': 0.267}; real sequence rho=0.613, synthetic warp rho=0.851"
+}

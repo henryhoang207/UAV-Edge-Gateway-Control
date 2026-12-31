@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.env
+*.db
+
+# Large or licensed files: keep local copies only
+weights/
+data/eval/
+data/media/
+runs/**/*.jpg
+runs/**/*.png
+runs/**/*.pdf
+figures/*.pdf
+figures/*.png
+analysis/*.csv
+analysis/files_used.txt

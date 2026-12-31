@@ -1,0 +1,97 @@
+"""Launch forecast on every live launch path: manual launch, splice, recall."""
+
+from datetime import UTC, datetime, timedelta
+
+import pytest
+from sqlalchemy import create_engine
+from sqlalchemy.orm import Session, sessionmaker
+
+import app.services.dispatcher as dispatcher
+from app.db import Base
+from app.models import Mission, MissionState, Report, ReportStatus
+from app.services.dispatcher import (
+    enqueue_report,
+    get_edge_forecast,
+    recall_mission,
+)
+from app.services.fleet import get_mission_start, set_drone_offline
+
+MONITOR_HEADERS = {"X-Role": "monitor"}  # control endpoints need the monitor role
+
+
+@pytest.fixture
+def live_pi(monkeypatch):
+    monkeypatch.setenv("PI_WORKER_URL", "http://pi-test.local:7232")
+    monkeypatch.setattr(dispatcher, "_read_pi_health", lambda _url: {"temp_c": 60.0, "queue_depth": 0})
+
+
+@pytest.fixture
+def db(tmp_path):
+    engine = create_engine(f"sqlite:///{tmp_path / 'forecast.db'}", connect_args={"check_same_thread": False})
+    Base.metadata.create_all(engine)
+    with sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)() as session:
+        yield session
+
+
+def _report(db: Session, lat: float, lon: float, t: datetime) -> Report:
+    report = Report(
+        lat=lat,
+        lon=lon,
+        photo_path="seed/pothole-1.jpg",
+        status=ReportStatus.under_review,
+        created_at=t,
+        updated_at=t,
+    )
+    db.add(report)
+    db.commit()
+    db.refresh(report)
+    return report
+
+
+
+
+def test_common_sync_completes_queued_task(monkeypatch, db: Session):
+    """A mission finished by a read through common (not dispatch_tick) has its queue task closed by the next tick."""
+    from app.routers.common import sync_active_missions
+    from app.services.dispatcher import TaskStatus, dispatch_tick, get_task
+
+    monkeypatch.delenv("PI_WORKER_URL", raising=False)  # mock edge: no Pi configured
+    t0 = datetime(2026, 11, 16, 10, 0, tzinfo=UTC)
+    task = enqueue_report(db, _report(db, 10.7850, 106.7070, t0), now=t0)
+    monkeypatch.setattr("app.routers.common.now_utc", lambda: t0 + timedelta(hours=1))
+    sync_active_missions(db)
+    mission = db.get(Mission, task.mission_id)
+    assert mission.state == MissionState.done
+    dispatch_tick(db, now=t0 + timedelta(hours=1))
+    assert get_task(db, task.task_id).status == TaskStatus.completed
+
+
+def test_splice_does_not_count_an_existing_stop_twice(live_pi, db: Session):
+    t0 = datetime(2026, 11, 16, 10, 0, tzinfo=UTC)
+    set_drone_offline(db, "sim-uav-3", True)
+    t1 = enqueue_report(db, _report(db, 10.7850, 106.7070, t0), now=t0, allocator="insertion")
+    t_ins = t0 + timedelta(seconds=15.0)
+    t2 = enqueue_report(db, _report(db, 10.7855, 106.7075, t_ins), now=t_ins, allocator="insertion")
+    assert t2.mission_id == t1.mission_id
+
+    forecast = get_edge_forecast(db, t1.mission_id)
+    assert [s["task_id"] for s in forecast["stops"]] == [t1.task_id, t2.task_id]
+    start = get_mission_start(db, db.get(Mission, t1.mission_id))
+    assert start.extra_survey_dwell_s == pytest.approx(sum(s["dwell_s"] for s in forecast["stops"]), abs=0.01)
+
+
+def test_recalled_mission_releases_its_forecast_window(live_pi, db: Session):
+    t0 = datetime(2026, 11, 16, 10, 0, tzinfo=UTC)
+    set_drone_offline(db, "sim-uav-2", True)
+    set_drone_offline(db, "sim-uav-3", True)
+    task = enqueue_report(db, _report(db, 10.7850, 106.7070, t0), now=t0)
+    t_mid = t0 + timedelta(seconds=10.0)
+    assert len(dispatcher._live_forecast_windows(db, t_mid)) == 1
+    assert dispatcher._live_forecast_windows(db, t_mid, exclude_mission_id=task.mission_id) == []
+
+    recalled = recall_mission(db, task.mission_id, now=t_mid)
+    assert recalled.state == MissionState.failed
+    old_windows = get_edge_forecast(db, task.mission_id)["windows"]
+    t0_epoch = t_mid.timestamp()
+    held = [(a, b) for a, b, _ in dispatcher._live_forecast_windows(db, t_mid)]
+    assert (old_windows[0][0] - t0_epoch, old_windows[0][1] - t0_epoch) not in held

@@ -1,0 +1,17 @@
+{
+  "l_base_320_s": 0.2549,
+  "l_base_320_2t_s": 0.2675,
+  "l_base_640_s": 0.9974,
+  "t_ambient_c": 25.0,
+  "dt_idle_c": 25.07,
+  "dt_320_c": 57.07,
+  "dt_320_2t_c": 48.58,
+  "dt_640_c": 57.49,
+  "tau_th_s": 47.02,
+  "t_throttle_c": 80.0,
+  "throttle_slope_per_c": 0.05364,
+  "max_throttle_factor": 2.0,
+  "downlink_s": 0.04,
+  "calibrated": true,
+  "source_note": "calibrated from 4776 physical Pi samples across 5 CSV(s)"
+}

@@ -1,0 +1,18 @@
+[project]
+name = "uav-edge-gateway-control"
+version = "0.1.0"
+description = "Thermal- and queue-aware edge-gateway control for multi-UAV road inspection"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]  # FastAPI uses Depends()/File() in defaults
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["episode: simulates whole episodes; only the full check runs it"]

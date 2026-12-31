@@ -1,0 +1,18 @@
+# Exact versions of the local environment (Python 3.11 or 3.12).
+fastapi==0.163.1
+httpx==0.28.1
+matplotlib==3.11.2
+ncnn==1.0.20261020
+numpy==2.4.6
+opencv-python==5.1.0.95
+pillow==13.0.0
+pydantic==2.14.3
+python-dotenv==1.2.4
+PyYAML==6.0.3
+scipy==1.17.1
+SQLAlchemy==2.1.8
+uvicorn==0.54.0
+# Checks
+pytest==9.2.0
+ruff==0.17.5
+# Only for exporting models or re-scoring accuracy: torch==2.15.0, ultralytics==8.4.215

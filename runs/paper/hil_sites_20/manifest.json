@@ -1,0 +1,347 @@
+{
+  "n_sites": 20,
+  "n_pos": 10,
+  "n_neg": 10,
+  "sites": [
+    {
+      "site_idx": 0,
+      "site_id": "site_00_pos",
+      "source_image": "rdv_100_png_jpg.rf.88dda30a6d82978c362f8408b693dfe2.jpg",
+      "source_dataset": "rdv",
+      "is_positive": true,
+      "views": [
+        "view_0.jpg",
+        "view_1.jpg",
+        "view_2.jpg",
+        "view_3.jpg",
+        "view_4.jpg",
+        "view_5.jpg",
+        "view_6.jpg",
+        "view_7.jpg"
+      ]
+    },
+    {
+      "site_idx": 1,
+      "site_id": "site_01_neg",
+      "source_image": "rdd_China_Drone_China_Drone_000028.jpg",
+      "source_dataset": "rdd",
+      "is_positive": false,
+      "views": [
+        "view_0.jpg",
+        "view_1.jpg",
+        "view_2.jpg",
+        "view_3.jpg",
+        "view_4.jpg",
+        "view_5.jpg",
+        "view_6.jpg",
+        "view_7.jpg"
+      ]
+    },
+    {
+      "site_idx": 2,
+      "site_id": "site_02_pos",
+      "source_image": "rdv_214_png_jpg.rf.96a9a8a9d07182693d3a7ed6fc29f499.jpg",
+      "source_dataset": "rdv",
+      "is_positive": true,
+      "views": [
+        "view_0.jpg",
+        "view_1.jpg",
+        "view_2.jpg",
+        "view_3.jpg",
+        "view_4.jpg",
+        "view_5.jpg",
+        "view_6.jpg",
+        "view_7.jpg"
+      ]
+    },
+    {
+      "site_idx": 3,
+      "site_id": "site_03_neg",
+      "source_image": "rdd_China_Drone_China_Drone_000243.jpg",
+      "source_dataset": "rdd",
+      "is_positive": false,
+      "views": [
+        "view_0.jpg",
+        "view_1.jpg",
+        "view_2.jpg",
+        "view_3.jpg",
+        "view_4.jpg",
+        "view_5.jpg",
+        "view_6.jpg",
+        "view_7.jpg"
+      ]
+    },
+    {
+      "site_idx": 4,
+      "site_id": "site_04_pos",
+      "source_image": "rdv_343_png_jpg.rf.624d6e72c9e1ad861361f731f39436f3.jpg",
+      "source_dataset": "rdv",
+      "is_positive": true,
+      "views": [
+        "view_0.jpg",
+        "view_1.jpg",
+        "view_2.jpg",
+        "view_3.jpg",
+        "view_4.jpg",
+        "view_5.jpg",
+        "view_6.jpg",
+        "view_7.jpg"
+      ]
+    },
+    {
+      "site_idx": 5,
+      "site_id": "site_05_neg",
+      "source_image": "rdd_China_Drone_China_Drone_000477.jpg",
+      "source_dataset": "rdd",
+      "is_positive": false,
+      "views": [
+        "view_0.jpg",
+        "view_1.jpg",
+        "view_2.jpg",
+        "view_3.jpg",
+        "view_4.jpg",
+        "view_5.jpg",
+        "view_6.jpg",
+        "view_7.jpg"
+      ]
+    },
+    {
+      "site_idx": 6,
+      "site_id": "site_06_pos",
+      "source_image": "rdv_411_png_jpg.rf.7981bd83541927c878ae2e1bcadde982.jpg",
+      "source_dataset": "rdv",
+      "is_positive": true,
+      "views": [
+        "view_0.jpg",
+        "view_1.jpg",
+        "view_2.jpg",
+        "view_3.jpg",
+        "view_4.jpg",
+        "view_5.jpg",
+        "view_6.jpg",
+        "view_7.jpg"
+      ]
+    },
+    {
+      "site_idx": 7,
+      "site_id": "site_07_neg",
+      "source_image": "rdd_China_Drone_China_Drone_000720.jpg",
+      "source_dataset": "rdd",
+      "is_positive": false,
+      "views": [
+        "view_0.jpg",
+        "view_1.jpg",
+        "view_2.jpg",
+        "view_3.jpg",
+        "view_4.jpg",
+        "view_5.jpg",
+        "view_6.jpg",
+        "view_7.jpg"
+      ]
+    },
+    {
+      "site_idx": 8,
+      "site_id": "site_08_pos",
+      "source_image": "rdv_510_png_jpg.rf.39841a4a938e9877a48cc130902cb7ee.jpg",
+      "source_dataset": "rdv",
+      "is_positive": true,
+      "views": [
+        "view_0.jpg",
+        "view_1.jpg",
+        "view_2.jpg",
+        "view_3.jpg",
+        "view_4.jpg",
+        "view_5.jpg",
+        "view_6.jpg",
+        "view_7.jpg"
+      ]
+    },
+    {
+      "site_idx": 9,
+      "site_id": "site_09_neg",
+      "source_image": "rdd_China_Drone_China_Drone_000899.jpg",
+      "source_dataset": "rdd",
+      "is_positive": false,
+      "views": [
+        "view_0.jpg",
+        "view_1.jpg",
+        "view_2.jpg",
+        "view_3.jpg",
+        "view_4.jpg",
+        "view_5.jpg",
+        "view_6.jpg",
+        "view_7.jpg"
+      ]
+    },
+    {
+      "site_idx": 10,
+      "site_id": "site_10_pos",
+      "source_image": "rdd_China_Drone_China_Drone_000010.jpg",
+      "source_dataset": "rdd",
+      "is_positive": true,
+      "views": [
+        "view_0.jpg",
+        "view_1.jpg",
+        "view_2.jpg",
+        "view_3.jpg",
+        "view_4.jpg",
+        "view_5.jpg",
+        "view_6.jpg",
+        "view_7.jpg"
+      ]
+    },
+    {
+      "site_idx": 11,
+      "site_id": "site_11_neg",
+      "source_image": "rdd_China_Drone_China_Drone_001180.jpg",
+      "source_dataset": "rdd",
+      "is_positive": false,
+      "views": [
+        "view_0.jpg",
+        "view_1.jpg",
+        "view_2.jpg",
+        "view_3.jpg",
+        "view_4.jpg",
+        "view_5.jpg",
+        "view_6.jpg",
+        "view_7.jpg"
+      ]
+    },
+    {
+      "site_idx": 12,
+      "site_id": "site_12_pos",
+      "source_image": "rdd_China_Drone_China_Drone_000543.jpg",
+      "source_dataset": "rdd",
+      "is_positive": true,
+      "views": [
+        "view_0.jpg",
+        "view_1.jpg",
+        "view_2.jpg",
+        "view_3.jpg",
+        "view_4.jpg",
+        "view_5.jpg",
+        "view_6.jpg",
+        "view_7.jpg"
+      ]
+    },
+    {
+      "site_idx": 13,
+      "site_id": "site_13_neg",
+      "source_image": "rdd_China_Drone_China_Drone_001409.jpg",
+      "source_dataset": "rdd",
+      "is_positive": false,
+      "views": [
+        "view_0.jpg",
+        "view_1.jpg",
+        "view_2.jpg",
+        "view_3.jpg",
+        "view_4.jpg",
+        "view_5.jpg",
+        "view_6.jpg",
+        "view_7.jpg"
+      ]
+    },
+    {
+      "site_idx": 14,
+      "site_id": "site_14_pos",
+      "source_image": "rdd_China_Drone_China_Drone_001102.jpg",
+      "source_dataset": "rdd",
+      "is_positive": true,
+      "views": [
+        "view_0.jpg",
+        "view_1.jpg",
+        "view_2.jpg",
+        "view_3.jpg",
+        "view_4.jpg",
+        "view_5.jpg",
+        "view_6.jpg",
+        "view_7.jpg"
+      ]
+    },
+    {
+      "site_idx": 15,
+      "site_id": "site_15_neg",
+      "source_image": "rdd_China_Drone_China_Drone_001635.jpg",
+      "source_dataset": "rdd",
+      "is_positive": false,
+      "views": [
+        "view_0.jpg",
+        "view_1.jpg",
+        "view_2.jpg",
+        "view_3.jpg",
+        "view_4.jpg",
+        "view_5.jpg",
+        "view_6.jpg",
+        "view_7.jpg"
+      ]
+    },
+    {
+      "site_idx": 16,
+      "site_id": "site_16_pos",
+      "source_image": "rdd_China_Drone_China_Drone_001551.jpg",
+      "source_dataset": "rdd",
+      "is_positive": true,
+      "views": [
+        "view_0.jpg",
+        "view_1.jpg",
+        "view_2.jpg",
+        "view_3.jpg",
+        "view_4.jpg",
+        "view_5.jpg",
+        "view_6.jpg",
+        "view_7.jpg"
+      ]
+    },
+    {
+      "site_idx": 17,
+      "site_id": "site_17_neg",
+      "source_image": "rdd_China_Drone_China_Drone_001901.jpg",
+      "source_dataset": "rdd",
+      "is_positive": false,
+      "views": [
+        "view_0.jpg",
+        "view_1.jpg",
+        "view_2.jpg",
+        "view_3.jpg",
+        "view_4.jpg",
+        "view_5.jpg",
+        "view_6.jpg",
+        "view_7.jpg"
+      ]
+    },
+    {
+      "site_idx": 18,
+      "site_id": "site_18_pos",
+      "source_image": "rdd_China_Drone_China_Drone_001981.jpg",
+      "source_dataset": "rdd",
+      "is_positive": true,
+      "views": [
+        "view_0.jpg",
+        "view_1.jpg",
+        "view_2.jpg",
+        "view_3.jpg",
+        "view_4.jpg",
+        "view_5.jpg",
+        "view_6.jpg",
+        "view_7.jpg"
+      ]
+    },
+    {
+      "site_idx": 19,
+      "site_id": "site_19_neg",
+      "source_image": "rdd_China_Drone_China_Drone_002168.jpg",
+      "source_dataset": "rdd",
+      "is_positive": false,
+      "views": [
+        "view_0.jpg",
+        "view_1.jpg",
+        "view_2.jpg",
+        "view_3.jpg",
+        "view_4.jpg",
+        "view_5.jpg",
+        "view_6.jpg",
+        "view_7.jpg"
+      ]
+    }
+  ]
+}
